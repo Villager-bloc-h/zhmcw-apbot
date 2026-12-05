@@ -76,25 +76,6 @@ Windows 也可以直接双击/计划任务调用 `run_bot.bat`；Linux/macOS 用
   - 字面量 `BotPassword` 是 pywikibot 的格式要求，不能删。
 - `ap_bot.py` 顶部的 `PAGE_TITLE` 是默认页面，也可用 `--page` 临时指定。
 
-## GitHub Actions 定时运行
-
-仓库自带 `.github/workflows/update-timeline.yml`，每天 19:17 UTC（北京 03:17）
-运行，也支持手动触发。
-
-1. 把本目录推送到 GitHub；
-2. 仓库 **Settings → Secrets and variables → Actions → New repository secret**：
-   - `MCW_BOT_PASSWORD`：机器人密码（必填）；
-3. 如需换账号，在 **Variables** 里加 `MCW_BOT_USER`（账号名）和
-   `MCW_BOT_SUFFIX`（密码后缀，默认 `ap`）；
-4. 在 **Actions → Update autopatrol timeline → Run workflow** 手动跑一次验证。
-
-工作流只读取仓库、不提交任何文件；它通过 Python 在运行期生成临时的
-`password.py`（密码来自 Secrets），运行结束后随 runner 销毁。
-
-> 注意：GitHub 托管 runner 的出口 IP 偶尔可能被 wiki 的 WAF 拦截；若 Actions 中
-> 登录/请求异常，改用自建 runner 或本地 cron。另外，仓库连续 60 天无活动时，
-> GitHub 会自动暂停 schedule，需要到 Actions 页面重新启用。
-
 ## 本地定时
 
 Linux（cron，每天 03:17）：
